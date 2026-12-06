@@ -1,0 +1,19 @@
+# Render.com blueprint (free web service) for the FastAPI backend
+services:
+  - type: web
+    name: wenome-api
+    runtime: python
+    plan: free
+    autoDeploy: false   # deploys are triggered by GitHub Actions only after tests pass
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: RETRIEVER
+        value: tfidf
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false

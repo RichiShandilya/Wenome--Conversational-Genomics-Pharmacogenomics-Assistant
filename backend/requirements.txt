@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+scikit-learn>=1.4
+numpy>=1.26
+groq>=0.9

@@ -1,0 +1,132 @@
+[
+  {
+    "gene": "CYP2C19",
+    "rsid": "rs4244285",
+    "drug": "Clopidogrel",
+    "genotype_effects": {
+      "*1/*1": "Normal metabolizer. Standard clopidogrel dosing is expected to work as intended.",
+      "*1/*2": "Intermediate metabolizer. Reduced activation of clopidogrel is possible; a cardiologist may consider an alternative antiplatelet or closer monitoring.",
+      "*2/*2": "Poor metabolizer. Clopidogrel is converted to its active form far less efficiently, which raises the risk of the drug being ineffective at preventing clots. Alternative antiplatelet therapy is commonly discussed with a physician."
+    },
+    "summary": "CYP2C19 is a liver enzyme that activates clopidogrel (a blood thinner used after stents/heart attacks) into its working form. People with reduced-function copies of this gene may not get full protection from the standard dose."
+  },
+  {
+    "gene": "CYP2D6",
+    "rsid": "rs3892097",
+    "drug": "Codeine",
+    "genotype_effects": {
+      "Normal": "Normal metabolizer. Codeine is converted to morphine at a typical rate, so standard dosing and pain relief are expected.",
+      "Poor": "Poor metabolizer. Very little codeine is converted to morphine, so pain relief may be inadequate at standard doses.",
+      "Ultrarapid": "Ultrarapid metabolizer. Codeine is converted to morphine unusually fast, which can raise the risk of side effects such as excessive sedation or breathing problems, especially at higher doses."
+    },
+    "summary": "CYP2D6 converts codeine into morphine in the body. Because activity varies a lot between people, the same dose of codeine can feel like almost nothing to one person and be risky for another."
+  },
+  {
+    "gene": "VKORC1",
+    "rsid": "rs9923231",
+    "drug": "Warfarin",
+    "genotype_effects": {
+      "G/G": "Typical warfarin sensitivity. Standard starting doses are usually appropriate.",
+      "A/G": "Intermediate sensitivity. A somewhat lower starting dose is often used to reduce bleeding risk.",
+      "A/A": "High sensitivity. A lower starting dose is generally recommended, since a standard dose can raise bleeding risk."
+    },
+    "summary": "VKORC1 affects how sensitive a person is to warfarin, a common blood thinner. This variant, together with CYP2C9, is one of the main genetic factors used in warfarin dosing calculators."
+  },
+  {
+    "gene": "CYP2C9",
+    "rsid": "rs1799853",
+    "drug": "Warfarin, NSAIDs (e.g. ibuprofen)",
+    "genotype_effects": {
+      "*1/*1": "Normal metabolizer of warfarin and several NSAIDs.",
+      "*1/*3": "Reduced metabolism. Drug can build up more than expected at standard doses, raising bleeding or side-effect risk.",
+      "*3/*3": "Poor metabolizer. Considerably reduced clearance of warfarin and some NSAIDs; dose adjustment is commonly needed."
+    },
+    "summary": "CYP2C9 breaks down warfarin and several common painkillers. Reduced-function variants mean the drug stays active in the body longer than usual."
+  },
+  {
+    "gene": "SLCO1B1",
+    "rsid": "rs4149056",
+    "drug": "Simvastatin (and other statins)",
+    "genotype_effects": {
+      "T/T": "Normal transporter function. Standard statin dosing carries typical, low muscle-side-effect risk.",
+      "T/C": "Decreased transporter function. Somewhat higher risk of statin-related muscle pain (myopathy), particularly at higher doses.",
+      "C/C": "Poor transporter function. Meaningfully higher risk of muscle-related side effects from simvastatin; a lower dose or different statin is often considered."
+    },
+    "summary": "SLCO1B1 helps move statins out of the bloodstream and into the liver. When this transporter works poorly, statins linger in the blood longer, raising the chance of muscle aches or damage."
+  },
+  {
+    "gene": "TPMT",
+    "rsid": "rs1800462",
+    "drug": "Azathioprine, 6-mercaptopurine (thiopurines)",
+    "genotype_effects": {
+      "Normal": "Normal metabolizer. Standard thiopurine dosing is typically well tolerated.",
+      "Intermediate": "Intermediate metabolizer. Moderately reduced ability to clear the drug; dose reduction is often recommended to avoid toxicity.",
+      "Poor": "Poor/deficient metabolizer. Standard doses can cause severe, potentially life-threatening bone-marrow suppression. Large dose reductions are usually required."
+    },
+    "summary": "TPMT breaks down thiopurine drugs used in autoimmune disease and some cancers. Low TPMT activity lets the drug build up to dangerous levels, so TPMT testing is one of the more established examples of pharmacogenomic dosing in real clinical use."
+  },
+  {
+    "gene": "DPYD",
+    "rsid": "rs3918290",
+    "drug": "5-Fluorouracil, Capecitabine (chemotherapy)",
+    "genotype_effects": {
+      "Normal": "Normal metabolizer. Standard chemotherapy dosing protocols apply.",
+      "Reduced": "Reduced function. Higher risk of severe toxicity from standard doses; a reduced starting dose is generally recommended.",
+      "Deficient": "Little to no enzyme function. Standard doses of these chemotherapy drugs carry a high risk of severe, sometimes fatal, toxicity. Alternative treatment or major dose reduction is required."
+    },
+    "summary": "DPYD controls how quickly the body clears certain chemotherapy drugs. Because the toxicity risk from a missed detection can be severe, DPYD testing before chemotherapy is one of the strongest evidence-based uses of pharmacogenomics."
+  },
+  {
+    "gene": "HLA-B",
+    "rsid": "HLA-B*15:02",
+    "drug": "Carbamazepine",
+    "genotype_effects": {
+      "Negative": "Standard carbamazepine dosing carries the general population's baseline (low) risk of severe skin reactions.",
+      "Positive": "Strongly associated with a high risk of severe, potentially life-threatening skin reactions (Stevens-Johnson syndrome) when taking carbamazepine. This drug is generally avoided in carriers."
+    },
+    "summary": "This HLA variant is one of the clearest genetic risk markers in pharmacogenomics: carriers are advised against carbamazepine because of a strongly elevated risk of a dangerous skin reaction."
+  },
+  {
+    "gene": "CYP3A5",
+    "rsid": "rs776746",
+    "drug": "Tacrolimus (organ transplant)",
+    "genotype_effects": {
+      "Expresser": "Normal/fast metabolizer of tacrolimus. Standard doses often result in lower-than-target drug levels; higher starting doses are commonly used.",
+      "Non-expresser": "Reduced metabolism of tacrolimus, meaning the standard dose is more likely to reach target levels without adjustment."
+    },
+    "summary": "CYP3A5 status affects how quickly transplant patients clear the immunosuppressant tacrolimus, which is used to prevent organ rejection. Getting the dose right matters a lot here since both too little and too much carry real risk."
+  },
+  {
+    "gene": "ABCB1",
+    "rsid": "rs1045642",
+    "drug": "Various (digoxin, some chemotherapy, antidepressants)",
+    "genotype_effects": {
+      "C/C": "Typical drug transport activity.",
+      "C/T": "Slightly altered transport of certain drugs across cell membranes.",
+      "T/T": "More noticeably altered transport, which can change how much of certain drugs reach the bloodstream or brain."
+    },
+    "summary": "ABCB1 encodes a transporter protein (P-glycoprotein) that pumps many drugs out of cells. Variants here can subtly change how much of a drug the body absorbs or how much reaches sensitive tissue."
+  },
+  {
+    "gene": "MTHFR",
+    "rsid": "rs1801133",
+    "drug": "Methotrexate; also relevant to folate metabolism generally",
+    "genotype_effects": {
+      "C/C": "Normal MTHFR enzyme activity.",
+      "C/T": "Mildly reduced enzyme activity; usually not clinically significant on its own.",
+      "T/T": "Reduced MTHFR enzyme activity, associated with higher homocysteine levels and, in some studies, increased sensitivity to methotrexate side effects."
+    },
+    "summary": "MTHFR is involved in folate metabolism. This variant is widely tested in consumer genetic reports, though its clinical significance for most people is modest compared to genes like TPMT or DPYD."
+  },
+  {
+    "gene": "LCT",
+    "rsid": "rs4988235",
+    "drug": null,
+    "genotype_effects": {
+      "C/C": "Lactase activity typically declines after childhood, which is associated with lactose intolerance in adulthood.",
+      "C/T": "Usually associated with continued lactase production (lactose tolerant).",
+      "T/T": "Usually associated with continued lactase production (lactose tolerant)."
+    },
+    "summary": "This is a well-known trait marker (not a drug-gene interaction): it's associated with whether lactase production continues into adulthood, i.e. lactose tolerance."
+  }
+]
