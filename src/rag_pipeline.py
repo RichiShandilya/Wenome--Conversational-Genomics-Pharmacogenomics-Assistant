@@ -34,6 +34,9 @@ Rules you must always follow:
    or pharmacist."
 4. If the context does not contain information relevant to the question,
    say so honestly instead of guessing.
+5. Only discuss a drug or trait if it is named in the CONTEXT. If the user asks
+   about a drug that does not appear in the CONTEXT, say that WeNome has no
+   pharmacogenomic information about it and do not talk about other drugs.
 """
 
 
@@ -55,7 +58,7 @@ def build_context(question: str, kb: KnowledgeBase, user_variants: Dict[str, Var
                 break
 
         if user_variant:
-            label = label_for(gene, user_variant.zygosity()) or user_variant.zygosity()
+            label = label_for(gene, user_variant.zygosity(), entry) or user_variant.zygosity()
             effect = entry["genotype_effects"].get(label, "No specific guidance available for this exact genotype label.")
             genotype_line = f"User's genotype for {gene}: {label}. Clinical note: {effect}"
 

@@ -46,9 +46,25 @@ from src.vcf_parser import Variant, parse_vcf  # noqa: E402
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 DEMO_VCF = os.path.join(ROOT, "sample_vcf", "demo_patient.vcf")
 
+def seed_demo_user():
+    """
+    Free hosting (e.g. Render free tier) wipes the SQLite file on every restart/redeploy.
+    If DEMO_USERNAME and DEMO_PASSWORD are set as environment variables, this recreates that
+    account (with the demo patient already loaded) at startup, so nobody has to sign up again.
+    The credentials live only in environment variables, never in the repository.
+    """
+    username, password = os.environ.get("DEMO_USERNAME"), os.environ.get("DEMO_PASSWORD")
+    if not username or not password or db.get_user_by_name(username.lower()):
+        return
+    pw_hash, salt = auth.hash_password(password)
+    user_id = db.create_user(username.lower(), pw_hash, salt)
+    _store_variants(user_id, "demo_patient.vcf", DEMO_VCF)
+
+
 @asynccontextmanager
 async def lifespan(_app):
     db.init_db()
+    seed_demo_user()
     yield
 
 

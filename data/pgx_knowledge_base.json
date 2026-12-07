@@ -8,7 +8,12 @@
       "*1/*2": "Intermediate metabolizer. Reduced activation of clopidogrel is possible; a cardiologist may consider an alternative antiplatelet or closer monitoring.",
       "*2/*2": "Poor metabolizer. Clopidogrel is converted to its active form far less efficiently, which raises the risk of the drug being ineffective at preventing clots. Alternative antiplatelet therapy is commonly discussed with a physician."
     },
-    "summary": "CYP2C19 is a liver enzyme that activates clopidogrel (a blood thinner used after stents/heart attacks) into its working form. People with reduced-function copies of this gene may not get full protection from the standard dose."
+    "summary": "CYP2C19 is a liver enzyme that activates clopidogrel (a blood thinner used after stents/heart attacks) into its working form. People with reduced-function copies of this gene may not get full protection from the standard dose.",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*2",
+      "homozygous_alternate": "*2/*2"
+    }
   },
   {
     "gene": "CYP2D6",
@@ -19,7 +24,12 @@
       "Poor": "Poor metabolizer. Very little codeine is converted to morphine, so pain relief may be inadequate at standard doses.",
       "Ultrarapid": "Ultrarapid metabolizer. Codeine is converted to morphine unusually fast, which can raise the risk of side effects such as excessive sedation or breathing problems, especially at higher doses."
     },
-    "summary": "CYP2D6 converts codeine into morphine in the body. Because activity varies a lot between people, the same dose of codeine can feel like almost nothing to one person and be risky for another."
+    "summary": "CYP2D6 converts codeine into morphine in the body. Because activity varies a lot between people, the same dose of codeine can feel like almost nothing to one person and be risky for another.",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Normal",
+      "homozygous_alternate": "Poor"
+    }
   },
   {
     "gene": "VKORC1",
@@ -30,7 +40,12 @@
       "A/G": "Intermediate sensitivity. A somewhat lower starting dose is often used to reduce bleeding risk.",
       "A/A": "High sensitivity. A lower starting dose is generally recommended, since a standard dose can raise bleeding risk."
     },
-    "summary": "VKORC1 affects how sensitive a person is to warfarin, a common blood thinner. This variant, together with CYP2C9, is one of the main genetic factors used in warfarin dosing calculators."
+    "summary": "VKORC1 affects how sensitive a person is to warfarin, a common blood thinner. This variant, together with CYP2C9, is one of the main genetic factors used in warfarin dosing calculators.",
+    "zygosity_labels": {
+      "homozygous_reference": "G/G",
+      "heterozygous": "A/G",
+      "homozygous_alternate": "A/A"
+    }
   },
   {
     "gene": "CYP2C9",
@@ -41,7 +56,12 @@
       "*1/*3": "Reduced metabolism. Drug can build up more than expected at standard doses, raising bleeding or side-effect risk.",
       "*3/*3": "Poor metabolizer. Considerably reduced clearance of warfarin and some NSAIDs; dose adjustment is commonly needed."
     },
-    "summary": "CYP2C9 breaks down warfarin and several common painkillers. Reduced-function variants mean the drug stays active in the body longer than usual."
+    "summary": "CYP2C9 breaks down warfarin and several common painkillers. Reduced-function variants mean the drug stays active in the body longer than usual.",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*3",
+      "homozygous_alternate": "*3/*3"
+    }
   },
   {
     "gene": "SLCO1B1",
@@ -52,7 +72,12 @@
       "T/C": "Decreased transporter function. Somewhat higher risk of statin-related muscle pain (myopathy), particularly at higher doses.",
       "C/C": "Poor transporter function. Meaningfully higher risk of muscle-related side effects from simvastatin; a lower dose or different statin is often considered."
     },
-    "summary": "SLCO1B1 helps move statins out of the bloodstream and into the liver. When this transporter works poorly, statins linger in the blood longer, raising the chance of muscle aches or damage."
+    "summary": "SLCO1B1 helps move statins out of the bloodstream and into the liver. When this transporter works poorly, statins linger in the blood longer, raising the chance of muscle aches or damage.",
+    "zygosity_labels": {
+      "homozygous_reference": "T/T",
+      "heterozygous": "T/C",
+      "homozygous_alternate": "C/C"
+    }
   },
   {
     "gene": "TPMT",
@@ -63,7 +88,12 @@
       "Intermediate": "Intermediate metabolizer. Moderately reduced ability to clear the drug; dose reduction is often recommended to avoid toxicity.",
       "Poor": "Poor/deficient metabolizer. Standard doses can cause severe, potentially life-threatening bone-marrow suppression. Large dose reductions are usually required."
     },
-    "summary": "TPMT breaks down thiopurine drugs used in autoimmune disease and some cancers. Low TPMT activity lets the drug build up to dangerous levels, so TPMT testing is one of the more established examples of pharmacogenomic dosing in real clinical use."
+    "summary": "TPMT breaks down thiopurine drugs used in autoimmune disease and some cancers. Low TPMT activity lets the drug build up to dangerous levels, so TPMT testing is one of the more established examples of pharmacogenomic dosing in real clinical use.",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Intermediate",
+      "homozygous_alternate": "Poor"
+    }
   },
   {
     "gene": "DPYD",
@@ -74,7 +104,12 @@
       "Reduced": "Reduced function. Higher risk of severe toxicity from standard doses; a reduced starting dose is generally recommended.",
       "Deficient": "Little to no enzyme function. Standard doses of these chemotherapy drugs carry a high risk of severe, sometimes fatal, toxicity. Alternative treatment or major dose reduction is required."
     },
-    "summary": "DPYD controls how quickly the body clears certain chemotherapy drugs. Because the toxicity risk from a missed detection can be severe, DPYD testing before chemotherapy is one of the strongest evidence-based uses of pharmacogenomics."
+    "summary": "DPYD controls how quickly the body clears certain chemotherapy drugs. Because the toxicity risk from a missed detection can be severe, DPYD testing before chemotherapy is one of the strongest evidence-based uses of pharmacogenomics.",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Reduced",
+      "homozygous_alternate": "Deficient"
+    }
   },
   {
     "gene": "HLA-B",
@@ -84,7 +119,12 @@
       "Negative": "Standard carbamazepine dosing carries the general population's baseline (low) risk of severe skin reactions.",
       "Positive": "Strongly associated with a high risk of severe, potentially life-threatening skin reactions (Stevens-Johnson syndrome) when taking carbamazepine. This drug is generally avoided in carriers."
     },
-    "summary": "This HLA variant is one of the clearest genetic risk markers in pharmacogenomics: carriers are advised against carbamazepine because of a strongly elevated risk of a dangerous skin reaction."
+    "summary": "This HLA variant is one of the clearest genetic risk markers in pharmacogenomics: carriers are advised against carbamazepine because of a strongly elevated risk of a dangerous skin reaction.",
+    "zygosity_labels": {
+      "homozygous_reference": "Negative",
+      "heterozygous": "Positive",
+      "homozygous_alternate": "Positive"
+    }
   },
   {
     "gene": "CYP3A5",
@@ -94,7 +134,12 @@
       "Expresser": "Normal/fast metabolizer of tacrolimus. Standard doses often result in lower-than-target drug levels; higher starting doses are commonly used.",
       "Non-expresser": "Reduced metabolism of tacrolimus, meaning the standard dose is more likely to reach target levels without adjustment."
     },
-    "summary": "CYP3A5 status affects how quickly transplant patients clear the immunosuppressant tacrolimus, which is used to prevent organ rejection. Getting the dose right matters a lot here since both too little and too much carry real risk."
+    "summary": "CYP3A5 status affects how quickly transplant patients clear the immunosuppressant tacrolimus, which is used to prevent organ rejection. Getting the dose right matters a lot here since both too little and too much carry real risk.",
+    "zygosity_labels": {
+      "homozygous_reference": "Non-expresser",
+      "heterozygous": "Expresser",
+      "homozygous_alternate": "Expresser"
+    }
   },
   {
     "gene": "ABCB1",
@@ -105,7 +150,12 @@
       "C/T": "Slightly altered transport of certain drugs across cell membranes.",
       "T/T": "More noticeably altered transport, which can change how much of certain drugs reach the bloodstream or brain."
     },
-    "summary": "ABCB1 encodes a transporter protein (P-glycoprotein) that pumps many drugs out of cells. Variants here can subtly change how much of a drug the body absorbs or how much reaches sensitive tissue."
+    "summary": "ABCB1 encodes a transporter protein (P-glycoprotein) that pumps many drugs out of cells. Variants here can subtly change how much of a drug the body absorbs or how much reaches sensitive tissue.",
+    "zygosity_labels": {
+      "homozygous_reference": "C/C",
+      "heterozygous": "C/T",
+      "homozygous_alternate": "T/T"
+    }
   },
   {
     "gene": "MTHFR",
@@ -116,7 +166,12 @@
       "C/T": "Mildly reduced enzyme activity; usually not clinically significant on its own.",
       "T/T": "Reduced MTHFR enzyme activity, associated with higher homocysteine levels and, in some studies, increased sensitivity to methotrexate side effects."
     },
-    "summary": "MTHFR is involved in folate metabolism. This variant is widely tested in consumer genetic reports, though its clinical significance for most people is modest compared to genes like TPMT or DPYD."
+    "summary": "MTHFR is involved in folate metabolism. This variant is widely tested in consumer genetic reports, though its clinical significance for most people is modest compared to genes like TPMT or DPYD.",
+    "zygosity_labels": {
+      "homozygous_reference": "C/C",
+      "heterozygous": "C/T",
+      "homozygous_alternate": "T/T"
+    }
   },
   {
     "gene": "LCT",
@@ -127,6 +182,201 @@
       "C/T": "Usually associated with continued lactase production (lactose tolerant).",
       "T/T": "Usually associated with continued lactase production (lactose tolerant)."
     },
-    "summary": "This is a well-known trait marker (not a drug-gene interaction): it's associated with whether lactase production continues into adulthood, i.e. lactose tolerance."
+    "summary": "This is a well-known trait marker (not a drug-gene interaction): it's associated with whether lactase production continues into adulthood, i.e. lactose tolerance.",
+    "zygosity_labels": {
+      "homozygous_reference": "C/C",
+      "heterozygous": "C/T",
+      "homozygous_alternate": "T/T"
+    }
+  },
+  {
+    "gene": "UGT1A1",
+    "rsid": "rs8175347",
+    "drug": "Irinotecan (chemotherapy), atazanavir (HIV)",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*28",
+      "homozygous_alternate": "*28/*28"
+    },
+    "genotype_effects": {
+      "*1/*1": "Normal enzyme activity. Standard irinotecan and atazanavir dosing is expected to be handled as usual.",
+      "*1/*28": "Intermediate activity. Standard dosing is usually used, but there may be a slightly higher chance of side effects such as low white-blood-cell counts with irinotecan, so closer monitoring may be considered.",
+      "*28/*28": "Reduced activity (the Gilbert syndrome-type genotype). The active by-product of irinotecan is cleared more slowly, which raises the risk of severe low white-blood-cell counts, so a lower starting dose or closer monitoring is often discussed. With atazanavir there is a higher chance of harmless but visible yellowing of the eyes or skin (raised bilirubin)."
+    },
+    "summary": "UGT1A1 is a liver enzyme that clears bilirubin and the active breakdown product of the chemotherapy drug irinotecan. A reduced-activity version (UGT1A1*28) is linked to Gilbert syndrome, a common and usually harmless condition of mildly raised bilirubin, and to a higher risk of side effects from irinotecan."
+  },
+  {
+    "gene": "CYP2B6",
+    "rsid": "rs3745274",
+    "drug": "Efavirenz (HIV)",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Intermediate",
+      "homozygous_alternate": "Poor"
+    },
+    "genotype_effects": {
+      "Normal": "Normal metabolizer. Standard efavirenz dosing is expected to give typical drug levels.",
+      "Intermediate": "Intermediate metabolizer. Drug levels may be somewhat higher, and some people notice more nervous-system side effects such as dizziness, vivid dreams, or trouble sleeping. The HIV care team may monitor more closely.",
+      "Poor": "Poor metabolizer. Efavirenz levels can be much higher than expected, with a higher chance of nervous-system side effects. A lower dose or a different medicine is commonly considered by the HIV care team."
+    },
+    "summary": "CYP2B6 is a liver enzyme that breaks down efavirenz, an HIV medicine. People who break it down slowly can end up with high drug levels and more side effects on a standard dose."
+  },
+  {
+    "gene": "NUDT15",
+    "rsid": "rs116855232",
+    "drug": "Azathioprine, 6-mercaptopurine, thioguanine (thiopurines)",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Intermediate",
+      "homozygous_alternate": "Poor"
+    },
+    "genotype_effects": {
+      "Normal": "Normal function. Standard thiopurine dosing is usually well tolerated.",
+      "Intermediate": "Reduced function. There is a higher chance of low blood counts, so a lower starting dose and regular blood tests are often recommended.",
+      "Poor": "Very low function. Standard doses carry a high risk of severe, potentially life-threatening bone-marrow suppression. A major dose reduction or a different medicine is usually recommended."
+    },
+    "summary": "NUDT15 works alongside TPMT in handling thiopurine drugs used in autoimmune disease and some leukemias. Reduced-function versions are especially common in people of East Asian and Hispanic ancestry, and testing it together with TPMT gives a more complete picture."
+  },
+  {
+    "gene": "G6PD",
+    "rsid": "rs1050828",
+    "drug": "Rasburicase, primaquine, dapsone",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Intermediate",
+      "homozygous_alternate": "Deficient"
+    },
+    "genotype_effects": {
+      "Normal": "Normal enzyme activity. These medicines can be used with the usual precautions.",
+      "Intermediate": "Reduced activity, which can occur with one affected copy (commonly in women). There is some risk that certain medicines trigger breakdown of red blood cells (hemolysis), so the doctor may check enzyme activity before use.",
+      "Deficient": "G6PD deficiency. Certain medicines, for example rasburicase, primaquine and dapsone, can trigger breakdown of red blood cells (hemolytic anemia). Rasburicase should not be used in G6PD deficiency, and testing is advised before starting such medicines."
+    },
+    "summary": "G6PD protects red blood cells from damage. When it is deficient, some common medicines and infections can cause red blood cells to break down. G6PD is on the X chromosome, so inheritance differs between men and women; this demo simplifies the genotype."
+  },
+  {
+    "gene": "HLA-B*57:01",
+    "rsid": "HLA-B*57:01",
+    "drug": "Abacavir (HIV)",
+    "zygosity_labels": {
+      "homozygous_reference": "Negative",
+      "heterozygous": "Positive",
+      "homozygous_alternate": "Positive"
+    },
+    "genotype_effects": {
+      "Negative": "Not a carrier of HLA-B*57:01. The risk of the serious abacavir hypersensitivity reaction is very low, although doctors still watch for symptoms.",
+      "Positive": "Carrier of HLA-B*57:01. Abacavir should not be used because of a high risk of a serious, potentially life-threatening hypersensitivity reaction."
+    },
+    "summary": "HLA-B*57:01 is one of the clearest genetic safety markers in medicine. Testing for it before starting abacavir is standard practice, because carriers can have a severe allergic-type reaction to the drug."
+  },
+  {
+    "gene": "HLA-A*31:01",
+    "rsid": "HLA-A*31:01",
+    "drug": "Carbamazepine",
+    "zygosity_labels": {
+      "homozygous_reference": "Negative",
+      "heterozygous": "Positive",
+      "homozygous_alternate": "Positive"
+    },
+    "genotype_effects": {
+      "Negative": "Not a carrier of HLA-A*31:01. This marker does not add extra carbamazepine risk, although other markers such as HLA-B*15:02 also matter.",
+      "Positive": "Carrier of HLA-A*31:01. There is a higher risk of hypersensitivity reactions to carbamazepine, from rash to more serious reactions, so doctors commonly consider an alternative medicine or careful monitoring."
+    },
+    "summary": "HLA-A*31:01 is a second genetic marker linked to carbamazepine hypersensitivity, mainly studied in people of European and Japanese ancestry. It complements HLA-B*15:02, which is more relevant in people of Asian ancestry."
+  },
+  {
+    "gene": "ALDH2",
+    "rsid": "rs671",
+    "drug": null,
+    "zygosity_labels": {
+      "homozygous_reference": "G/G",
+      "heterozygous": "G/A",
+      "homozygous_alternate": "A/A"
+    },
+    "genotype_effects": {
+      "G/G": "Normal alcohol-processing enzyme activity. No alcohol flush reaction is expected from this gene.",
+      "G/A": "Reduced enzyme activity. Many people with this genotype get an alcohol flush reaction (red face, warmth, fast heartbeat, nausea) after small amounts of alcohol, and heavy drinking carries higher health risks, so limiting alcohol is sensible.",
+      "A/A": "Very low enzyme activity. A strong alcohol flush reaction is typical, because acetaldehyde builds up. Alcohol is generally best avoided or kept very low."
+    },
+    "summary": "ALDH2 helps the body clear acetaldehyde, a toxic by-product of alcohol. This is a trait marker rather than a drug interaction. The reduced-activity version is common in people of East Asian ancestry and causes the well-known alcohol flush reaction."
+  },
+  {
+    "gene": "CYP1A2",
+    "rsid": "rs762551",
+    "drug": "Caffeine",
+    "zygosity_labels": {
+      "homozygous_reference": "Fast",
+      "heterozygous": "Intermediate",
+      "homozygous_alternate": "Slow"
+    },
+    "genotype_effects": {
+      "Fast": "Associated with faster caffeine clearance, so caffeine tends to wear off sooner.",
+      "Intermediate": "Associated with average caffeine clearance.",
+      "Slow": "Associated with slower caffeine clearance, so caffeine may stay in the body longer and affect sleep or cause jitteriness at lower amounts."
+    },
+    "summary": "CYP1A2 is the main enzyme that breaks down caffeine. This is a trait marker: it is linked to how quickly caffeine is cleared, but the effect on long-term health is less clear than for drug-safety genes."
+  },
+  {
+    "gene": "CYP2C19",
+    "rsid": "rs4244285",
+    "drug": "Citalopram, escitalopram, sertraline (SSRI antidepressants)",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*2",
+      "homozygous_alternate": "*2/*2"
+    },
+    "genotype_effects": {
+      "*1/*1": "Normal metabolizer. The standard starting dose of these antidepressants is expected to work as intended.",
+      "*1/*2": "Intermediate metabolizer. Drug levels may be slightly higher, but the standard starting dose is usually still appropriate.",
+      "*2/*2": "Poor metabolizer. Drug levels can be much higher than expected, which raises the chance of side effects. A lower starting dose or a different antidepressant is often considered by the prescriber."
+    },
+    "summary": "CYP2C19 also breaks down several SSRI antidepressants such as citalopram, escitalopram and sertraline. People who break it down slowly can reach higher drug levels on a standard dose."
+  },
+  {
+    "gene": "CYP2C19",
+    "rsid": "rs4244285",
+    "drug": "Omeprazole, lansoprazole, pantoprazole (acid-reducing PPIs)",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*2",
+      "homozygous_alternate": "*2/*2"
+    },
+    "genotype_effects": {
+      "*1/*1": "Normal metabolizer. Standard doses of acid-reducing medicines are expected to work as intended.",
+      "*1/*2": "Intermediate metabolizer. Drug levels may be a little higher; standard dosing is usually fine.",
+      "*2/*2": "Poor metabolizer. Drug levels are higher, which usually means strong acid suppression. For long-term use, doctors may consider lowering the dose once symptoms are controlled."
+    },
+    "summary": "CYP2C19 breaks down proton-pump inhibitors (PPIs) such as omeprazole, lansoprazole and pantoprazole, which are used for acid reflux and ulcers. Slow metabolizers tend to have higher drug levels."
+  },
+  {
+    "gene": "CYP2D6",
+    "rsid": "rs3892097",
+    "drug": "Tamoxifen (breast cancer), paroxetine and amitriptyline (antidepressants)",
+    "zygosity_labels": {
+      "homozygous_reference": "Normal",
+      "heterozygous": "Normal",
+      "homozygous_alternate": "Poor"
+    },
+    "genotype_effects": {
+      "Normal": "Normal metabolizer. Usual doses of tamoxifen and these antidepressants are expected to work as intended.",
+      "Poor": "Poor metabolizer. Tamoxifen is converted to its active form (endoxifen) less efficiently, so it may be less effective, and doctors may consider alternative treatment. Antidepressants such as paroxetine and amitriptyline are cleared more slowly, so lower doses are often considered to limit side effects.",
+      "Ultrarapid": "Ultrarapid metabolizer. Some antidepressants are cleared very quickly and may not reach effective levels, so a different medicine may be chosen."
+    },
+    "summary": "CYP2D6 activates tamoxifen and breaks down many antidepressants. Because activity varies widely between people, the same dose can behave very differently from person to person."
+  },
+  {
+    "gene": "CYP2C9",
+    "rsid": "rs1799853",
+    "drug": "Phenytoin (epilepsy)",
+    "zygosity_labels": {
+      "homozygous_reference": "*1/*1",
+      "heterozygous": "*1/*3",
+      "homozygous_alternate": "*3/*3"
+    },
+    "genotype_effects": {
+      "*1/*1": "Normal metabolizer. Standard phenytoin dosing applies, with the usual blood-level monitoring.",
+      "*1/*3": "Intermediate metabolizer. Phenytoin is cleared more slowly, so a lower maintenance dose is often recommended and blood levels are monitored.",
+      "*3/*3": "Poor metabolizer. Phenytoin is cleared much more slowly, so a substantially lower maintenance dose (often about half) and close monitoring are usually needed to avoid toxicity."
+    },
+    "summary": "CYP2C9 breaks down phenytoin, an anti-seizure medicine with a narrow safe range. Reduced-function versions mean the drug builds up. The HLA-B*15:02 marker is also relevant to phenytoin skin reactions."
   }
 ]

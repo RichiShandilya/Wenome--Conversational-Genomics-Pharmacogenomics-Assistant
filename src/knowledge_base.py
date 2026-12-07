@@ -47,7 +47,15 @@ def load_kb() -> List[Dict]:
         return json.load(f)
 
 
-def label_for(gene: str, zygosity: str) -> Optional[str]:
+def label_for(gene: str, zygosity: str, entry: Optional[Dict] = None) -> Optional[str]:
+    """
+    Convert a zygosity (homozygous_reference / heterozygous / homozygous_alternate)
+    into the clinical label used in the KB, e.g. "*2/*2" or "Poor".
+    The mapping lives in the KB entry itself ("zygosity_labels"), so a new gene only
+    needs a JSON entry. The built-in table below is a fallback for older entries.
+    """
+    if entry and entry.get("zygosity_labels"):
+        return entry["zygosity_labels"].get(zygosity)
     return ZYGOSITY_TO_LABEL.get(gene.upper(), {}).get(zygosity)
 
 
@@ -84,6 +92,14 @@ class KnowledgeBase:
             self._tfidf = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
             self._tfidf_matrix = self._tfidf.fit_transform(self._doc_texts())
         self.active_retriever = "tfidf"
+
+    def _tfidf_scores(self, query: str) -> np.ndarray:
+        """TF-IDF similarity used as a cheap lexical-evidence check in any mode."""
+        if self._tfidf is None:
+            from sklearn.feature_extraction.text import TfidfVectorizer
+            self._tfidf = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
+            self._tfidf_matrix = self._tfidf.fit_transform(self._doc_texts())
+        return (self._tfidf_matrix @ self._tfidf.transform([query]).T).toarray().ravel()
 
     def _ensure_embeddings(self):
         if self._model is None:
@@ -123,12 +139,26 @@ class KnowledgeBase:
         return boost
 
     def search(self, query: str, top_k: int = 3) -> List[Dict]:
-        """Return the top_k most relevant KB entries (semantic/TF-IDF + keyword boost)."""
-        scores = self._base_scores(query) + self._keyword_boost(query)
-        # With TF-IDF, a score of ~0 means "no word overlap at all" -> not in the KB.
-        min_score = 0.05 if self.active_retriever == "tfidf" else 0.0
-        top_idx = [i for i in np.argsort(scores)[::-1][:top_k] if scores[i] > min_score]
-        return [self.entries[i] for i in top_idx]
+        """
+        Return up to top_k relevant KB entries (similarity + keyword boost).
+
+        Relevance guard: an entry is returned only if there is real evidence for it.
+        - TF-IDF mode : the combined score must be above a small minimum.
+        - Embeddings  : the entry needs a strong semantic match (>= SEMANTIC_MIN, default 0.45)
+                        OR a gene/drug keyword match OR some word overlap (TF-IDF).
+        So a question about something the KB does not cover (e.g. paracetamol) returns [],
+        and the assistant says the information is not available instead of using unrelated entries.
+        """
+        base = self._base_scores(query)
+        boost = self._keyword_boost(query)
+        scores = base + boost
+        if self.active_retriever == "tfidf":
+            keep = scores > 0.05
+        else:
+            semantic_min = float(os.environ.get("SEMANTIC_MIN", "0.45"))
+            keep = (base >= semantic_min) | (boost > 0) | (self._tfidf_scores(query) > 0.05)
+        order = [i for i in np.argsort(scores)[::-1] if keep[i]][:top_k]
+        return [self.entries[i] for i in order]
 
     def get_gene(self, gene: str) -> Optional[Dict]:
         for e in self.entries:
